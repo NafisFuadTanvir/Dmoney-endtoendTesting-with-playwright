@@ -2,8 +2,11 @@ import { test, expect, Page } from "@playwright/test";
 import { Loginpage } from "../page/Loginpage";
 import { SearchUserpage } from "../page/SearchUserpage";
 import { CreateUser } from "../page/CreateUser";
+import { UserModel } from "../models/user.model";
+import { faker } from '@faker-js/faker';
+import { generateRandomNumber, saveJsonData } from "../utils/utils";
 
-let page: Page;
+let page: Page
 
 test.beforeAll(async ({ browser }) => {
     page = await browser.newPage();
@@ -31,7 +34,16 @@ test("admin can search user from user list", async () => {
 
 test("admin can create new user", async () => {
     const user= new CreateUser(page)
-    await user.create("nafisssfuad","fuad1235@gmail.com","1234","01312345678","59075")
+    const userData:UserModel={
+        name:faker.name.fullName(),
+        email:`nafisf026${generateRandomNumber(1000,9999)}@gmail.com`,
+        password:"1234",
+        phone:`0132${generateRandomNumber(1000000,999999)}`,
+        nid:"12345678"
+    }
+    await user.create(userData)
+
+    saveJsonData(userData,'./resources/users.json')
 
     
 });
